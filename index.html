@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>R Calculator</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0b3a6f;
+  color: white;
+  text-align: center;
+  padding-top: 60px;
+}
+
+.container {
+  background: #102c4f;
+  width: 420px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: none;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 12px;
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: bold;
+  background: orange;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffb347;
+}
+
+.result {
+  margin-top: 18px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>โปรแกรมคำนวณค่า R</h2>
+  <p>สูตร: R = (Y/2) + (X² / (8 × Y))</p>
+
+  <input id="X" type="number" placeholder="กรอกค่า X">
+  <input id="Y" type="number" placeholder="กรอกค่า Y">
+
+  <button onclick="calculateR()">คำนวณค่า R</button>
+
+  <div class="result" id="result"></div>
+
+</div>
+
+<script>
+function calculateR() {
+  let X = parseFloat(document.getElementById("X").value);
+  let Y = parseFloat(document.getElementById("Y").value);
+
+  if (isNaN(X) || isNaN(Y)) {
+    document.getElementById("result").innerText = "กรุณากรอกค่า X และ Y ให้ครบ";
+    return;
+  }
+
+  if (Y === 0) {
+    document.getElementById("result").innerText = "ค่า Y ห้ามเป็น 0";
+    return;
+  }
+
+  // สูตรคำนวณค่า R
+  let R = (Y / 2) + (Math.pow(X, 2) / (8 * Y));
+
+  // ปัดเศษ 2 ตำแหน่ง
+  let roundedR = Math.round(R * 100) / 100;
+
+  document.getElementById("result").innerText =
+    "ค่า R = " + roundedR.toFixed(2);
+}
+</script>
+
+</body>
+</html>
